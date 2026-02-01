@@ -77,38 +77,3 @@ class OnlineSalesRegisterCollector:
         if len(telephone_number)>10:
             raise ValueError('Недопустимое значение')
         return f'+7{telephone_number}'
-       
-
-register = OnlineSalesRegisterCollector()
-
-# Тестируем добавление товаров
-register.add_item_to_cheque('чипсы')
-register.add_item_to_cheque('кола')
-register.add_item_to_cheque('молоко')
-
-print("Товары в чеке:", register.name_items)  # ['чипсы', 'кола', 'молоко']
-print("Количество товаров:", register.number_items)  # 3
-
-# Тестируем удаление
-register.delete_item_from_check('кола')
-print("Товары после удаления:", register.name_items)  # ['чипсы', 'молоко']
-print("Количество после удаления:", register.number_items)  # 2
-
-# Тестируем расчеты
-print("Общая сумма:", register.check_amount())  # 50 + 55 = 105
-
-# Тестируем налоги
-print("НДС 20%:", register.twenty_percent_tax_calculation())  # 50 * 0.2 = 10.0
-print("НДС 10%:", register.ten_percent_tax_calculation())  # 55 * 0.1 = 5.5
-print("Общий НДС:", register.total_tax())  # 10.0 + 5.5 = 15.5
-
-# Тестируем телефон
-print("Телефон:", OnlineSalesRegisterCollector.get_telephone_number('1234567890'))  # +71234567890
-            
-
-
-        
-        
-
-        
-        
